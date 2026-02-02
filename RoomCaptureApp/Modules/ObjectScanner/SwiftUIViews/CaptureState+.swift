@@ -1,0 +1,34 @@
+//
+//  CaptureState+.swift
+//  RoomCaptureApp
+//
+//  Created by Naina  on 20/04/2024.
+//
+
+import SwiftUI
+import RealityKit
+
+extension ObjectCaptureSession.CaptureState {
+    
+    var label: String {
+        switch self {
+        case .initializing:
+            "initializing"
+        case .ready:
+            "ready"
+        case .detecting:
+            "detecting"
+        case .capturing:
+            "capturing"
+        case .finishing:
+            "finishing"
+        case .completed:
+            "completed"
+        case .failed(let error):
+            "failed: \(String(describing: error))"
+        @unknown default:
+            fatalError("unknown default: \(self)")
+        }
+    }
+}
+
